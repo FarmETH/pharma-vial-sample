@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>label</title>
+<style>
+html,body{margin:0;background:#fff}
+body{width:2244px;height:600px;overflow:hidden;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#141820}
+.l{position:absolute;inset:0;display:grid;grid-template-columns:560px 820px 864px}
+.band{position:absolute;left:0;right:0;top:0;height:34px;background:var(--c)}
+.band2{position:absolute;left:0;right:0;bottom:0;height:22px;background:var(--c)}
+.col{padding:70px 46px 40px;position:relative}
+.side{font-size:22px;line-height:1.38;color:#3b4250}
+.side b{color:#141820}
+.main{border-left:2px solid #e4e6ea;border-right:2px solid #e4e6ea;padding:66px 56px 40px}
+.brand{font-size:104px;font-weight:700;letter-spacing:-2px;line-height:1}
+.brand sup{font-size:34px;font-weight:500;vertical-align:top;margin-left:4px}
+.gen{font-size:32px;color:#3b4250;margin-top:12px}
+.dose{display:inline-block;margin-top:34px;background:var(--c);color:#fff;font-weight:700;font-size:54px;padding:10px 26px;border-radius:8px}
+.route{font-size:28px;margin-top:22px;font-weight:600}
+.rx{position:absolute;right:46px;top:66px;font-size:30px;font-weight:700;border:3px solid #141820;padding:4px 12px;border-radius:6px}
+.bar{display:flex;gap:4px;height:120px;align-items:stretch;margin-top:26px}
+.bar i{display:block;background:#141820}
+.lot{font-family:Menlo,monospace;font-size:24px;margin-top:16px;color:#141820}
+.sample{position:absolute;left:46px;bottom:38px;font-size:20px;letter-spacing:3px;color:var(--c);font-weight:700}
+</style></head><body>
+<div class="band"></div><div class="band2"></div>
+<div class="l">
+ <div class="col side">
+  <b>Each mL contains:</b> sumetrin 10 mg, sodium chloride 9 mg, water for injection q.s.<br><br>
+  Store at 2&deg;C to 8&deg;C. Do not freeze. Protect from light.<br><br>
+  Single-dose vial. Discard unused portion.
+  <div class="sample">DESIGN SAMPLE &middot; NOT A REAL PRODUCT</div>
+ </div>
+ <div class="col main">
+  <div class="rx">Rx only</div>
+  <div class="brand" id="b">Corvanta<sup>&reg;</sup></div>
+  <div class="gen">(sumetrin) injection</div>
+  <div class="dose" id="d">10 mg/mL</div>
+  <div class="route">For intravenous use &middot; 10 mL</div>
+ </div>
+ <div class="col side">
+  <b>Manufactured for:</b><br>Corvanta Labs (fictional)<br><br>
+  <div class="bar" id="bar"></div>
+  <div class="lot">LOT CV2611A &nbsp; EXP 11/2028</div>
+ </div>
+</div>
+<script>
+const V={blue:{c:'#1f5fbf',d:'10 mg/mL'},red:{c:'#c2283a',d:'25 mg/mL'},amber:{c:'#c98a12',d:'50 mg/mL'},green:{c:'#178a5c',d:'5 mg/mL'}};
+const v=V[location.hash.slice(1)||'blue'];
+document.body.style.setProperty('--c',v.c); document.getElementById('d').textContent=v.d;
+let s=7; const rnd=()=>{s=(s*9301+49297)%233280; return s/233280};
+document.getElementById('bar').innerHTML=Array.from({length:44},()=>`<i style="width:${1+Math.floor(rnd()*6)}px;margin-right:${1+Math.floor(rnd()*5)}px"></i>`).join('');
+</script>
+</body></html>
